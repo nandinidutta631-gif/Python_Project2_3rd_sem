@@ -1,16 +1,16 @@
 # Simple Calculator
 
 print("Simple Calculator")
-print("Operators: +  -  *  /  ^ (power)")
+print("Operators: +  -  *  /  **")
 
 while True:
-    operator = input("\nEnter operator (or q to quit): ").strip()
+    operator = input("\nEnter operator (or q to quit): ")
 
     if operator == "q":
         print("Goodbye!")
         break
 
-    if operator not in ["+", "-", "*", "/", "^"]:
+    if operator not in ["+", "-", "*", "/", "**"]:
         print("Error: Invalid operator.")
         continue
 
@@ -31,9 +31,9 @@ while True:
 
         print("Result:", result)
 
+    except ZeroDivisionError:
+                print("Error: Cannot divide by zero.")
     except ValueError:
         print("Error: Please enter numbers only.")
-    except ZeroDivisionError:
-        print("Error: Cannot divide by zero.")
-    except OverflowError:
-        print("Error: Result is too large.")
+
+    
